@@ -1,0 +1,111 @@
+name: Refresh GitHub Analytics SVGs
+
+on:
+  schedule:
+    # Run daily at 03:00 UTC
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - "assets/**"
+
+permissions:
+  contents: write
+
+jobs:
+  refresh-metrics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Fetch and validate theme-aware analytics SVGs
+        env:
+          USERNAME: ${{ github.repository_owner }}
+        run: |
+          python - <<'PY'
+          import os
+          import urllib.request
+          from pathlib import Path
+
+          user = os.environ["USERNAME"]
+          out_dir = Path("assets")
+          out_dir.mkdir(parents=True, exist_ok=True)
+
+          stats_q = f"username={user}&show_icons=true&hide_rank=true&card_width=495&hide_border=false&border_radius=8&disable_animations=true"
+          langs_q = f"username={user}&layout=compact&langs_count=6&card_width=495&hide=html,css,php&border_radius=8&disable_animations=true"
+
+          targets = {
+              "stats-light.svg": [
+                  f"https://github-readme-stats.vercel.app/api?{stats_q}&title_color=0284C7&icon_color=0284C7&text_color=1F2328&bg_color=FFFFFF&border_color=D0D7DE",
+                  f"https://github-readme-stats.shion.dev/api?{stats_q}&title_color=0284C7&icon_color=0284C7&text_color=1F2328&bg_color=FFFFFF&border_color=D0D7DE",
+              ],
+              "stats-dark.svg": [
+                  f"https://github-readme-stats.vercel.app/api?{stats_q}&title_color=38BDF8&icon_color=38BDF8&text_color=E6EDF3&bg_color=0D1117&border_color=30363D",
+                  f"https://github-readme-stats.shion.dev/api?{stats_q}&title_color=38BDF8&icon_color=38BDF8&text_color=E6EDF3&bg_color=0D1117&border_color=30363D",
+              ],
+              "langs-light.svg": [
+                  f"https://github-readme-stats.vercel.app/api/top-langs/?{langs_q}&title_color=0284C7&text_color=1F2328&bg_color=FFFFFF&border_color=D0D7DE",
+                  f"https://github-readme-stats.shion.dev/api/top-langs/?{langs_q}&title_color=0284C7&text_color=1F2328&bg_color=FFFFFF&border_color=D0D7DE",
+              ],
+              "langs-dark.svg": [
+                  f"https://github-readme-stats.vercel.app/api/top-langs/?{langs_q}&title_color=38BDF8&text_color=E6EDF3&bg_color=0D1117&border_color=30363D",
+                  f"https://github-readme-stats.shion.dev/api/top-langs/?{langs_q}&title_color=38BDF8&text_color=E6EDF3&bg_color=0D1117&border_color=30363D",
+              ],
+              "streak-light.svg": [
+                  f"https://streak-stats.demolab.com/?user={user}&background=FFFFFF&border=D0D7DE&stroke=D0D7DE&ring=0284C7&fire=0284C7&currStreakNum=1F2328&sideNums=1F2328&currStreakLabel=0284C7&sideLabels=59636E&dates=59636E&border_radius=8&disable_animations=true",
+              ],
+              "streak-dark.svg": [
+                  f"https://streak-stats.demolab.com/?user={user}&background=0D1117&border=30363D&stroke=30363D&ring=38BDF8&fire=38BDF8&currStreakNum=E6EDF3&sideNums=E6EDF3&currStreakLabel=38BDF8&sideLabels=8B949E&dates=8B949E&border_radius=8&disable_animations=true",
+              ],
+          }
+
+          error_markers = ("something went wrong", "rate limit", "could not", "user not found")
+
+          def is_valid_svg(text: str) -> bool:
+              low = text.lower()
+              return (
+                  len(text) >= 1000
+                  and "<svg" in low
+                  and "</svg>" in low
+                  and not any(m in low for m in error_markers)
+              )
+
+          for filename, urls in targets.items():
+              updated = False
+              for url in urls:
+                  try:
+                      req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+                      with urllib.request.urlopen(req, timeout=20) as resp:
+                          if resp.status != 200:
+                              continue
+                          body = resp.read().decode("utf-8", errors="ignore")
+                          if is_valid_svg(body):
+                              (out_dir / filename).write_text(body, encoding="utf-8")
+                              print(f"Updated {filename} from {url.split('/')[2]}")
+                              updated = True
+                              break
+                  except Exception as exc:
+                      print(f"Warning for {filename} ({url}): {exc}")
+              if not updated:
+                  print(f"Kept existing {filename} (all mirrors failed validation)")
+          PY
+
+      - name: Commit updated analytics SVGs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/stats-light.svg assets/stats-dark.svg assets/langs-light.svg assets/langs-dark.svg assets/streak-light.svg assets/streak-dark.svg
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(assets): refresh GitHub analytics SVGs"
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
+            git push
+          fi
