@@ -5,7 +5,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Orbitron&weight=700&size=34&duration=3000&pause=900&color=00E5FF&center=true&vCenter=true&width=800&height=56&lines=SUBORNO+ROY+CHOWDHURY;AI+%2F+ML+Engineer+Intern;LLMs+%E2%80%A2+RAG+%E2%80%A2+NLP+%26+Tabular+ML;Geospatial+Analytics+%26+SHAP;Turning+Messy+Data+into+Live+Apps" />
     <source media="(prefers-color-scheme: light)" srcset="https://readme-typing-svg.demolab.com?font=Orbitron&weight=700&size=34&duration=3000&pause=900&color=0284C7&center=true&vCenter=true&width=800&height=56&lines=SUBORNO+ROY+CHOWDHURY;AI+%2F+ML+Engineer+Intern;LLMs+%E2%80%A2+RAG+%E2%80%A2+NLP+%26+Tabular+ML;Geospatial+Analytics+%26+SHAP;Turning+Messy+Data+into+Live+Apps" />
-    <img src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=700&size=34&duration=3000&pause=900&color=0284C7&center=true&vCenter=true&width=800&height=56&lines=SUBORNO+ROY+CHOWDHURY;AI+%2F+ML+Engineer+Intern;LLMs+%E2%80%A2+RAG+%E2%80%A2+NLP+%26+Tabular+ML;Geospatial+Analytics+%26+SHAP;Turning+Messy+Data+into+Live+Apps" alt="Suborno Roy Chowdhury — AI and ML Engineer Intern animated header" width="800" />
+    <img src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=700&size=34&duration=3000&pause=900&color=0284C7&center=true&vCenter=true&width=800&height=56&lines=SUBORNO+ROY+CHOWDHURY;AI+%2F+ML+Engineer;LLMs+%E2%80%A2+RAG+%E2%80%A2+NLP+%26+Tabular+ML;Geospatial+Analytics+%26+SHAP;Turning+Messy+Data+into+Live+Apps" alt="Suborno Roy Chowdhury — AI and ML Engineer Intern animated header" width="800" />
   </picture>
 
   <p>
