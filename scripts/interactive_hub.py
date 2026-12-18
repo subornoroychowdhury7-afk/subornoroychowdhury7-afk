@@ -255,8 +255,8 @@ def render_arena_markdown(state: dict) -> str:
         "| :---: | :---: | :---: |",
         *rows,
         "",
-        f'<a href="{reset_link}"><img src="https://img.shields.io/badge/NEW_GAME-Reset_Board-0F172A?style=for-the-badge&labelColor=0284C7" alt="Reset Neural Arena board" height="28" /></a> '
-        f'<a href="{gb_link}"><img src="https://img.shields.io/badge/PING_TERMINAL-Sign_Guestbook-00E5FF?style=for-the-badge&logo=github&logoColor=black" alt="Sign Holographic Guestbook" height="28" /></a>',
+        f'<a href="{reset_link}"><img src="https://img.shields.io/badge/NEW_GAME-Reset_Board-0284C7?style=for-the-badge&labelColor=0F172A" alt="Reset Neural Arena board" height="28" /></a> '
+        f'<a href="{gb_link}"><img src="https://img.shields.io/badge/PING_TERMINAL-Sign_Guestbook-0369A1?style=for-the-badge&logo=github&logoColor=white&labelColor=0F172A" alt="Sign Holographic Guestbook" height="28" /></a>',
         "",
         "</div>",
         ARENA_END,

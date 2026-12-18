@@ -3,22 +3,24 @@
 <!-- SECTION 1: HERO -->
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Orbitron&weight=700&size=34&duration=3000&pause=900&color=00E5FF&center=true&vCenter=true&width=800&height=56&lines=SUBORNO+ROY+CHOWDHURY;AI+%2F+ML+Engineer+Intern;LLMs+%E2%80%A2+RAG+%E2%80%A2+NLP+%26+Tabular+ML;Geospatial+Analytics+%26+SHAP;Turning+Messy+Data+into+Live+Apps" />
-    <source media="(prefers-color-scheme: light)" srcset="https://readme-typing-svg.demolab.com?font=Orbitron&weight=700&size=34&duration=3000&pause=900&color=0284C7&center=true&vCenter=true&width=800&height=56&lines=SUBORNO+ROY+CHOWDHURY;AI+%2F+ML+Engineer+Intern;LLMs+%E2%80%A2+RAG+%E2%80%A2+NLP+%26+Tabular+ML;Geospatial+Analytics+%26+SHAP;Turning+Messy+Data+into+Live+Apps" />
-    <img src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=700&size=34&duration=3000&pause=900&color=0284C7&center=true&vCenter=true&width=800&height=56&lines=SUBORNO+ROY+CHOWDHURY;AI+%2F+ML+Engineer;LLMs+%E2%80%A2+RAG+%E2%80%A2+NLP+%26+Tabular+ML;Geospatial+Analytics+%26+SHAP;Turning+Messy+Data+into+Live+Apps" alt="Suborno Roy Chowdhury — AI and ML Engineer Intern animated header" width="800" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Syne&weight=800&size=26&duration=3000&pause=900&color=00E5FF&center=true&vCenter=true&width=820&height=54&lines=SUBORNO+ROY+CHOWDHURY;AI+%2F+ML+ENGINEER;LLMs+%E2%80%A2+RAG+%E2%80%A2+NLP+%26+TABULAR+ML;GEOSPATIAL+ANALYTICS+%26+SHAP;TURNING+DATA+INTO+LIVE+SYSTEMS" />
+    <source media="(prefers-color-scheme: light)" srcset="https://readme-typing-svg.demolab.com?font=Syne&weight=800&size=26&duration=3000&pause=900&color=0284C7&center=true&vCenter=true&width=820&height=54&lines=SUBORNO+ROY+CHOWDHURY;AI+%2F+ML+ENGINEER;LLMs+%E2%80%A2+RAG+%E2%80%A2+NLP+%26+TABULAR+ML;GEOSPATIAL+ANALYTICS+%26+SHAP;TURNING+DATA+INTO+LIVE+SYSTEMS" />
+    <img src="https://readme-typing-svg.demolab.com?font=Syne&weight=800&size=26&duration=3000&pause=900&color=0284C7&center=true&vCenter=true&width=820&height=54&lines=SUBORNO+ROY+CHOWDHURY;AI+%2F+ML+ENGINEER;LLMs+%E2%80%A2+RAG+%E2%80%A2+NLP+%26+TABULAR+ML;GEOSPATIAL+ANALYTICS+%26+SHAP;TURNING+DATA+INTO+LIVE+SYSTEMS" alt="Suborno Roy Chowdhury — AI / ML Engineer animated header" width="820" />
   </picture>
 
   <p>
     <img src="https://komarev.com/ghpvc/?username=subornoroychowdhury7-afk&label=PROFILE+VIEWS&color=0284C7&style=for-the-badge" alt="Profile views counter" height="28" />
     <img src="https://img.shields.io/github/followers/subornoroychowdhury7-afk.svg?style=for-the-badge&color=00E5FF&labelColor=0F172A" alt="GitHub followers" height="28" />
-    <a href="#experience"><img src="https://img.shields.io/badge/OPEN_TO-ML_%2F_DS_INTERNSHIPS-0F172A?style=for-the-badge&labelColor=0284C7" alt="Open to ML and Data Science internships" height="28" /></a>
+    <a href="#experience"><img src="https://img.shields.io/badge/ROLE-AI_%2F_ML_ENGINEER-0F172A?style=for-the-badge&labelColor=0284C7" alt="AI / ML Engineer role badge" height="28" /></a>
+    <a href="#neural-arena"><img src="https://img.shields.io/badge/MINIMAX_AI-PLAY_NOW-0284C7?style=for-the-badge&logo=githubactions&logoColor=white&labelColor=0F172A" alt="Play Minimax AI Arena" height="28" /></a>
   </p>
 
   <p>
     <a href="#whoami">whoami</a> ·
-    <a href="#contribution-game">Game</a> ·
+    <a href="#neural-arena">Play AI Arena</a> ·
+    <a href="#guestbook">Guestbook</a> ·
+    <a href="#contribution-3d">3D Telemetry</a> ·
     <a href="#live-systems">Live Systems</a> ·
-    <a href="#development-insights">Insights</a> ·
     <a href="#tech-arsenal">Arsenal</a> ·
     <a href="#experience">Experience</a>
   </p>
@@ -26,16 +28,17 @@
 
 ---
 
-<!-- SECTION 2: WHOAMI -->
+<!-- SECTION 2: WHOAMI & CYBER HUD -->
 <a id="whoami"></a>
 ## ~$ whoami
 
 ```yaml
 name: Suborno Roy Chowdhury
-roles:
-  - AI Engineer Intern @ Firstrung (Dec 2026 - Present)
-  - AI Engineer Intern @ Sclaria (Nov 2026 - Present)
-  - ML Engineer Intern @ Cognifyz Technologies (Nov 2026 - Present)
+title: AI / ML Engineer
+teams:
+  - Firstrung, Bengaluru (Dec 2026 - Present)
+  - Sclaria, Bengaluru (Nov 2026 - Present)
+  - Cognifyz Technologies, Maharashtra (Nov 2026 - Present)
 education: B.Tech AI & ML @ St. Thomas' College of Engg. & Tech (YGPA1: 8.71)
 program: AI for Real-World Applications — IIT Kharagpur (Sep 2026 - Present)
 focus: Generative AI • LLM Fine-Tuning • RAG • Tabular & Geospatial ML
@@ -43,21 +46,75 @@ mindset: Audit -> Validate -> Calibrate -> Explain -> Ship
 location: Kolkata, India
 ```
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/hud-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/hud-light.svg" />
+    <img src="./assets/hud-light.svg" alt="Suborno Roy Chowdhury AI and ML Engineer live telemetry HUD" width="800" />
+  </picture>
+</p>
+
 ---
 
-<!-- SECTION 3: INTERACTIVE CONTRIBUTION GAME -->
-<a id="contribution-game"></a>
-## Contribution Activity Game
+<!-- SECTION 3: INTERACTIVE NEURAL ARENA & GUESTBOOK -->
+<a id="neural-arena"></a>
+## Interactive Neural Arena — Challenge My Minimax AI
 
 <p align="center">
-  <img src="./assets/game.gif" alt="Space shooter game generated from Suborno Roy Chowdhury's GitHub contribution graph" width="760" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/arena-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/arena-light.svg" />
+    <img src="./assets/arena-light.svg" alt="Interactive Neural Arena Minimax Tic-Tac-Toe HUD" width="760" />
+  </picture>
 </p>
+
+<!-- ARENA:START -->
+<div align="center">
+
+| Play X | Click Square | Submit Issue |
+| :---: | :---: | :---: |
+| [**` 1 `**](https://github.com/subornoroychowdhury7-afk/subornoroychowdhury7-afk/issues/new?title=arena%3A%20move%201&body=Just%20click%20%2A%2ASubmit%20new%20issue%2A%2A%20below%20%E2%80%94%20GitHub%20Actions%20will%20play%20your%20move%20and%20the%20Minimax%20AI%20response%20automatically%21) | [**` 2 `**](https://github.com/subornoroychowdhury7-afk/subornoroychowdhury7-afk/issues/new?title=arena%3A%20move%202&body=Just%20click%20%2A%2ASubmit%20new%20issue%2A%2A%20below%20%E2%80%94%20GitHub%20Actions%20will%20play%20your%20move%20and%20the%20Minimax%20AI%20response%20automatically%21) | [**` 3 `**](https://github.com/subornoroychowdhury7-afk/subornoroychowdhury7-afk/issues/new?title=arena%3A%20move%203&body=Just%20click%20%2A%2ASubmit%20new%20issue%2A%2A%20below%20%E2%80%94%20GitHub%20Actions%20will%20play%20your%20move%20and%20the%20Minimax%20AI%20response%20automatically%21) |
+| [**` 4 `**](https://github.com/subornoroychowdhury7-afk/subornoroychowdhury7-afk/issues/new?title=arena%3A%20move%204&body=Just%20click%20%2A%2ASubmit%20new%20issue%2A%2A%20below%20%E2%80%94%20GitHub%20Actions%20will%20play%20your%20move%20and%20the%20Minimax%20AI%20response%20automatically%21) | [**` 5 `**](https://github.com/subornoroychowdhury7-afk/subornoroychowdhury7-afk/issues/new?title=arena%3A%20move%205&body=Just%20click%20%2A%2ASubmit%20new%20issue%2A%2A%20below%20%E2%80%94%20GitHub%20Actions%20will%20play%20your%20move%20and%20the%20Minimax%20AI%20response%20automatically%21) | [**` 6 `**](https://github.com/subornoroychowdhury7-afk/subornoroychowdhury7-afk/issues/new?title=arena%3A%20move%206&body=Just%20click%20%2A%2ASubmit%20new%20issue%2A%2A%20below%20%E2%80%94%20GitHub%20Actions%20will%20play%20your%20move%20and%20the%20Minimax%20AI%20response%20automatically%21) |
+| [**` 7 `**](https://github.com/subornoroychowdhury7-afk/subornoroychowdhury7-afk/issues/new?title=arena%3A%20move%207&body=Just%20click%20%2A%2ASubmit%20new%20issue%2A%2A%20below%20%E2%80%94%20GitHub%20Actions%20will%20play%20your%20move%20and%20the%20Minimax%20AI%20response%20automatically%21) | [**` 8 `**](https://github.com/subornoroychowdhury7-afk/subornoroychowdhury7-afk/issues/new?title=arena%3A%20move%208&body=Just%20click%20%2A%2ASubmit%20new%20issue%2A%2A%20below%20%E2%80%94%20GitHub%20Actions%20will%20play%20your%20move%20and%20the%20Minimax%20AI%20response%20automatically%21) | [**` 9 `**](https://github.com/subornoroychowdhury7-afk/subornoroychowdhury7-afk/issues/new?title=arena%3A%20move%209&body=Just%20click%20%2A%2ASubmit%20new%20issue%2A%2A%20below%20%E2%80%94%20GitHub%20Actions%20will%20play%20your%20move%20and%20the%20Minimax%20AI%20response%20automatically%21) |
+
+<a href="https://github.com/subornoroychowdhury7-afk/subornoroychowdhury7-afk/issues/new?title=arena%3A%20reset&body=Click%20%2A%2ASubmit%20new%20issue%2A%2A%20to%20reset%20the%20Neural%20Arena%20board%20for%20a%20fresh%20match%21"><img src="https://img.shields.io/badge/NEW_GAME-Reset_Board-0284C7?style=for-the-badge&labelColor=0F172A" alt="Reset Neural Arena board" height="28" /></a> <a href="https://github.com/subornoroychowdhury7-afk/subornoroychowdhury7-afk/issues/new?title=guestbook%3A%20Hello%20Suborno%21%20Great%20AI/ML%20profile.&body=Edit%20the%20text%20after%20%60guestbook%3A%60%20in%20the%20title%20above%2C%20then%20click%20%2A%2ASubmit%20new%20issue%2A%2A%20to%20appear%20on%20the%20live%20terminal%20feed%21"><img src="https://img.shields.io/badge/PING_TERMINAL-Sign_Guestbook-0369A1?style=for-the-badge&logo=github&logoColor=white&labelColor=0F172A" alt="Sign Holographic Guestbook" height="28" /></a>
+
+</div>
+<!-- ARENA:END -->
+
+<a id="guestbook"></a>
 <p align="center">
-  <sub>Auto-generated from my real GitHub contribution graph via <code>czl9707/gh-space-shooter</code> &amp; GitHub Actions.</sub>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/guestbook-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/guestbook-light.svg" />
+    <img src="./assets/guestbook-light.svg" alt="Live holographic terminal guestbook feed" width="760" />
+  </picture>
+</p>
+
+---
+
+<!-- SECTION 4: 3D ISOMETRIC TELEMETRY & ARCADE -->
+<a id="contribution-3d"></a>
+## 3D Contribution Telemetry &amp; Arcade
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile-3d-contrib/profile-3d-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./profile-3d-contrib/profile-3d-light.svg" />
+    <img src="./profile-3d-contrib/profile-3d-light.svg" alt="3D isometric GitHub contribution skyline, activity radar, and language breakdown" width="800" />
+  </picture>
 </p>
 
 <details>
-<summary><strong>Prefer the classic Contribution Snake? Click to expand</strong></summary>
+<summary><strong>Interactive Arcade Mode: Space Shooter (<code>gh-space-shooter</code>)</strong></summary>
+<br />
+<p align="center">
+  <img src="./assets/game.gif" alt="Space shooter game generated from Suborno Roy Chowdhury's GitHub contribution graph" width="760" />
+</p>
+</details>
+
+<details>
+<summary><strong>Classic Mode: Contribution Snake Animation</strong></summary>
 <br />
 <p align="center">
   <picture>
@@ -70,7 +127,7 @@ location: Kolkata, India
 
 ---
 
-<!-- SECTION 4: DEVELOPMENT INSIGHTS -->
+<!-- SECTION 5: DEVELOPMENT INSIGHTS -->
 <a id="development-insights"></a>
 ## Development Insights
 
@@ -105,16 +162,16 @@ location: Kolkata, India
 
 ---
 
-<!-- SECTION 5: LIVE SYSTEMS & FEATURED WORK -->
+<!-- SECTION 6: LIVE SYSTEMS & FEATURED WORK -->
 <a id="live-systems"></a>
 ## Live Systems
 
-- **Flipkart CSAT Triage Engine** — [Live Streamlit App ↗](https://flipkartt.streamlit.app/) · `85,907` tickets, calibrated XGBoost (`0.8117` Dissat ROC-AUC), TreeSHAP
-- **DocQ&amp;A Enterprise RAG** — [Live App ↗](https://rag-app-three-tau.vercel.app/) · Next.js, FastAPI, Gemini, OCR, ChromaDB with source attribution
-- **YES BANK Stock Forecasting** — [Live Streamlit App ↗](https://yes-bank.streamlit.app/) · `185` months NSE OHLC, walk-forward CV vs ARIMA &amp; SHAP
-- **Restaurant Rating Predictor** — [Live Streamlit App ↗](https://task001.streamlit.app/) · LightGBM (`0.6674 R²`), SHAP, SHA-256 manifest &amp; CI
-- **CuisineIQ Classifier** — [Live Streamlit App ↗](https://task003.streamlit.app/) · Multi-page Streamlit, chain-grouped leak guard &amp; bias audit
-- **Restaurant Recommender** — [Live Streamlit App ↗](https://task002.streamlit.app/) · TF-IDF, PyTorch &amp; Keras ranking + REST API
+- **Flipkart CSAT Triage Engine** — [Launch App ↗](https://flipkartt.streamlit.app/) · `85,907` tickets, calibrated XGBoost (`0.8117` Dissat ROC-AUC), TreeSHAP
+- **DocQ&amp;A Enterprise RAG** — [Launch App ↗](https://rag-app-three-tau.vercel.app/) · Next.js, FastAPI, Gemini, OCR, ChromaDB with source attribution
+- **YES BANK Stock Forecasting** — [Launch App ↗](https://yes-bank.streamlit.app/) · `185` months NSE OHLC, walk-forward CV vs ARIMA &amp; SHAP
+- **Restaurant Rating Predictor** — [Launch App ↗](https://task001.streamlit.app/) · LightGBM (`0.6674 R²`), SHAP, SHA-256 manifest &amp; CI
+- **CuisineIQ Classifier** — [Launch App ↗](https://task003.streamlit.app/) · Multi-page Streamlit, chain-grouped leak guard &amp; bias audit
+- **Restaurant Recommender** — [Launch App ↗](https://task002.streamlit.app/) · TF-IDF, PyTorch &amp; Keras ranking + REST API
 - **VYREX AI (Local 1.7B LLM)** — [Repo ↗](https://github.com/subornoroychowdhury7-afk/Vyrex-AI) · Qwen3-1.7B QLoRA 4-bit NF4 on `6 GB` VRAM (`7.3 tok/sec`), STOP-token logit calibration
 - **Geospatial Restaurant Maps** — [Interactive Maps ↗](https://github.com/subornoroychowdhury7-afk/task-4/tree/main/outputs/maps) · `9,550` listings, `78` DBSCAN hotspots, Moran's *I* &amp; spatial CV (`0.460 R²`)
 
@@ -151,7 +208,7 @@ location: Kolkata, India
 
 ---
 
-<!-- SECTION 6: ENGINEERING PIPELINE -->
+<!-- SECTION 7: ENGINEERING PIPELINE -->
 <a id="pipeline"></a>
 ## Engineering Pipeline
 
@@ -165,7 +222,7 @@ location: Kolkata, India
 
 ---
 
-<!-- SECTION 7: TECH ARSENAL -->
+<!-- SECTION 8: TECH ARSENAL -->
 <a id="tech-arsenal"></a>
 ## Tech Arsenal
 
@@ -183,7 +240,7 @@ location: Kolkata, India
 
 ---
 
-<!-- SECTION 8: PHILOSOPHY -->
+<!-- SECTION 9: PHILOSOPHY -->
 <a id="philosophy"></a>
 ## Philosophy
 
@@ -197,13 +254,13 @@ location: Kolkata, India
 
 ---
 
-<!-- SECTION 9: EXPERIENCE & MILESTONES -->
+<!-- SECTION 10: EXPERIENCE & MILESTONES -->
 <a id="experience"></a>
 ## Experience &amp; Milestones
 
-- **AI Engineer Intern** — **Firstrung**, Bengaluru · *Dec 2026 – Present* <!-- TODO: add Firstrung impact bullets -->
-- **AI Engineer Intern** — **Sclaria**, Bengaluru · *Nov 2026 – Present* — Built the YES BANK `185`-month forecasting pipeline and Flipkart `85,907`-ticket CSAT ML/NLP triage app (`0.8117` Dissat ROC-AUC, TreeSHAP, Streamlit)
-- **ML Engineer Intern** — **Cognifyz Technologies**, Maharashtra · *Nov 2026 – Present* — Shipped 4 end-to-end ML projects: Rating Prediction (`0.6674 R²`), Recommender, `CuisineIQ`, and Geospatial Analysis (`9,550` listings)
+- **AI / ML Engineer** — **Firstrung**, Bengaluru · *Dec 2026 – Present* <!-- TODO: add Firstrung impact bullets -->
+- **AI / ML Engineer** — **Sclaria**, Bengaluru · *Nov 2026 – Present* — Built the YES BANK `185`-month forecasting pipeline and Flipkart `85,907`-ticket CSAT ML/NLP triage app (`0.8117` Dissat ROC-AUC, TreeSHAP, Streamlit)
+- **AI / ML Engineer** — **Cognifyz Technologies**, Maharashtra · *Nov 2026 – Present* — Shipped 4 end-to-end ML projects: Rating Prediction (`0.6674 R²`), Recommender, `CuisineIQ`, and Geospatial Analysis (`9,550` listings)
 
 <details>
 <summary><strong>Education, Training &amp; Recognition</strong></summary>
@@ -218,7 +275,7 @@ location: Kolkata, India
 
 ---
 
-<!-- SECTION 10: CONNECT & FOOTER -->
+<!-- SECTION 11: CONNECT & FOOTER -->
 <div align="center">
   <p>
     <a href="https://github.com/subornoroychowdhury7-afk"><img src="https://img.shields.io/badge/GitHub-00E5FF?style=for-the-badge&logo=github&logoColor=black" alt="GitHub profile" /></a>
