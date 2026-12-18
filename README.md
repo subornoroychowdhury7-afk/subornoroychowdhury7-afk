@@ -25,7 +25,7 @@
     <a href="#activity-3d">3D Activity</a> ·
     <a href="#tools">Tools</a> ·
     <a href="#experience">Experience</a> ·
-    <a href="https://github.com/subornoroychowdhury7-afk/subornoroychowdhury7-afk/blob/main/assets/Suborno_Roy_Chowdhury_Resume.pdf">Resume</a>
+    <a href="https://github.com/subornoroychowdhury7-afk/subornoroychowdhury7-afk/blob/main/RESUME.md">Resume</a>
   </p>
 </div>
 
@@ -290,7 +290,7 @@ No coding or setup needed — click any link below to try my live web apps or in
     <a href="https://github.com/subornoroychowdhury7-afk"><img src="https://img.shields.io/badge/GitHub-00E5FF?style=for-the-badge&logo=github&logoColor=black" alt="GitHub profile" /></a>
     <a href="https://www.linkedin.com/in/suborno-roy-chowdhury/"><img src="https://img.shields.io/badge/LinkedIn-00E5FF?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iYmxhY2siPjxwYXRoIGQ9Ik0xOSAzYTIgMiAwIDAgMSAyIDJ2MTRhMiAyIDAgMCAxLTIgMkg1YTIgMiAwIDAgMS0yLTJWNWEyIDIgMCAwIDEgMi0yaDE0bS0uNSAxNS41di01LjNhMy4yNiAzLjI2IDAgMCAwLTMuMjYtMy4yNmMtLjg1IDAtMS44NC41Mi0yLjI4IDEuM3YtMS4xMWgtMi43OXY4LjM3aDIuNzl2LTQuOTNjMC0uNzcuNjItMS40IDEuMzktMS40YTEuNCAxLjQgMCAwIDEgMS40IDEuNHY0LjkzaDIuNzVNNi44OCA4LjU2YTEuNjggMS42OCAwIDAgMCAxLjY4LTEuNjhjMC0uOTMtLjc1LTEuNjktMS42OC0xLjY5YTEuNjkgMS42OSAwIDAgMC0xLjY5IDEuNjljMCAuOTMuNzYgMS42OCAxLjY5IDEuNjhtMS4zOSA5Ljk0di04LjM3SDUuNXY4LjM3aDIuNzd6Ii8%2BPC9zdmc%2B" alt="LinkedIn profile" /></a>
     <a href="mailto:subornoroychowdhury7@gmail.com"><img src="https://img.shields.io/badge/Email-00E5FF?style=for-the-badge&logo=gmail&logoColor=black" alt="Send email" /></a>
-    <a href="https://github.com/subornoroychowdhury7-afk/subornoroychowdhury7-afk/blob/main/assets/Suborno_Roy_Chowdhury_Resume.pdf"><img src="https://img.shields.io/badge/Resume-00E5FF?style=for-the-badge&logo=readthedocs&logoColor=black" alt="View Resume PDF" /></a>
+    <a href="https://github.com/subornoroychowdhury7-afk/subornoroychowdhury7-afk/blob/main/RESUME.md"><img src="https://img.shields.io/badge/Resume-00E5FF?style=for-the-badge&logo=readthedocs&logoColor=black" alt="View Resume" /></a>
   </p>
   <p><a href="#top">↑ Back to top</a></p>
 </div>
