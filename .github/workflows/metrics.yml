@@ -49,22 +49,29 @@ jobs:
                   f"https://github-readme-stats.shion.dev/api?{stats_q}&title_color=0284C7&icon_color=0284C7&text_color=1F2328&bg_color=FFFFFF&border_color=D0D7DE",
               ],
               "stats-dark.svg": [
-                  f"https://github-readme-stats.vercel.app/api?{stats_q}&title_color=38BDF8&icon_color=38BDF8&text_color=E6EDF3&bg_color=0D1117&border_color=30363D",
-                  f"https://github-readme-stats.shion.dev/api?{stats_q}&title_color=38BDF8&icon_color=38BDF8&text_color=E6EDF3&bg_color=0D1117&border_color=30363D",
+                  f"https://github-readme-stats.vercel.app/api?{stats_q}&title_color=00E5FF&icon_color=00E5FF&text_color=E6EDF3&bg_color=0D1117&border_color=30363D",
+                  f"https://github-readme-stats.shion.dev/api?{stats_q}&title_color=00E5FF&icon_color=00E5FF&text_color=E6EDF3&bg_color=0D1117&border_color=30363D",
               ],
               "langs-light.svg": [
                   f"https://github-readme-stats.vercel.app/api/top-langs/?{langs_q}&title_color=0284C7&text_color=1F2328&bg_color=FFFFFF&border_color=D0D7DE",
                   f"https://github-readme-stats.shion.dev/api/top-langs/?{langs_q}&title_color=0284C7&text_color=1F2328&bg_color=FFFFFF&border_color=D0D7DE",
               ],
               "langs-dark.svg": [
-                  f"https://github-readme-stats.vercel.app/api/top-langs/?{langs_q}&title_color=38BDF8&text_color=E6EDF3&bg_color=0D1117&border_color=30363D",
-                  f"https://github-readme-stats.shion.dev/api/top-langs/?{langs_q}&title_color=38BDF8&text_color=E6EDF3&bg_color=0D1117&border_color=30363D",
+                  f"https://github-readme-stats.vercel.app/api/top-langs/?{langs_q}&title_color=00E5FF&text_color=E6EDF3&bg_color=0D1117&border_color=30363D",
+                  f"https://github-readme-stats.shion.dev/api/top-langs/?{langs_q}&title_color=00E5FF&text_color=E6EDF3&bg_color=0D1117&border_color=30363D",
               ],
               "streak-light.svg": [
                   f"https://streak-stats.demolab.com/?user={user}&background=FFFFFF&border=D0D7DE&stroke=D0D7DE&ring=0284C7&fire=0284C7&currStreakNum=1F2328&sideNums=1F2328&currStreakLabel=0284C7&sideLabels=59636E&dates=59636E&border_radius=8&disable_animations=true",
               ],
               "streak-dark.svg": [
-                  f"https://streak-stats.demolab.com/?user={user}&background=0D1117&border=30363D&stroke=30363D&ring=38BDF8&fire=38BDF8&currStreakNum=E6EDF3&sideNums=E6EDF3&currStreakLabel=38BDF8&sideLabels=8B949E&dates=8B949E&border_radius=8&disable_animations=true",
+                  f"https://streak-stats.demolab.com/?user={user}&background=0D1117&border=30363D&stroke=30363D&ring=00E5FF&fire=00E5FF&currStreakNum=E6EDF3&sideNums=E6EDF3&currStreakLabel=00E5FF&sideLabels=8B949E&dates=8B949E&border_radius=8&disable_animations=true",
+              ],
+              "summary-light.svg": [
+                  f"https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username={user}&theme=github",
+              ],
+              "summary-dark.svg": [
+                  f"https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username={user}&theme=github_dark",
+                  f"https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username={user}&theme=tokyonight",
               ],
           }
 
@@ -103,7 +110,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/stats-light.svg assets/stats-dark.svg assets/langs-light.svg assets/langs-dark.svg assets/streak-light.svg assets/streak-dark.svg
+          git add assets/stats-light.svg assets/stats-dark.svg assets/langs-light.svg assets/langs-dark.svg assets/streak-light.svg assets/streak-dark.svg assets/summary-light.svg assets/summary-dark.svg
           if ! git diff --staged --quiet; then
             git commit -m "chore(assets): refresh GitHub analytics SVGs"
             git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
