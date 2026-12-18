@@ -1,11 +1,21 @@
 {
-  "board": [" ", " ", " ", " ", " ", " ", " ", " ", " "],
+  "board": [
+    "X",
+    " ",
+    " ",
+    " ",
+    "O",
+    " ",
+    " ",
+    " ",
+    " "
+  ],
   "ai_wins": 0,
   "human_wins": 0,
   "draws": 0,
   "games": 0,
-  "last_player": "awaiting challenger",
-  "last_action": "Neural Arena initialized — click square [1–9] to open as X!",
+  "last_player": "@subornoroychowdhury7-afk",
+  "last_action": "@subornoroychowdhury7-afk\u21921 | Minimax AI\u21925 (Your turn!)",
   "status": "active",
   "winner": null,
   "win_line": null
