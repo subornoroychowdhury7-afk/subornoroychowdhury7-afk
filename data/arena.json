@@ -14,8 +14,8 @@
   "human_wins": 0,
   "draws": 0,
   "games": 0,
-  "last_player": "@subornoroychowdhury7-afk",
-  "last_action": "@subornoroychowdhury7-afk reset the board \u2014 your turn (X)!",
+  "last_player": "nobody yet",
+  "last_action": "Game ready! Pick square 1-9 below to play as X.",
   "status": "active",
   "winner": null,
   "win_line": null

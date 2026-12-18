@@ -1,4 +1,4 @@
-"""Generate animated Cyber-HUD Telemetry SVG synced with verified benchmarks and GitHub activity."""
+"""Generate animated Telemetry HUD SVG synced with real project numbers and GitHub activity."""
 
 from __future__ import annotations
 
@@ -40,10 +40,10 @@ def build_hud_svg(theme: str, repo_count: int, stars: int) -> str:
     green = "#22C55E" if dark else "#16A34A"
 
     metrics = [
-        ("FLIPKART CSAT", "0.8117 AUC", "85.9K Tickets · TreeSHAP", 81),
-        ("RATING PREDICTOR", "0.6674 R²", "LightGBM · GroupKFold", 67),
-        ("GEO HOTSPOTS", "78 ZONES", "9.55K Venues · Moran's I", 78),
-        ("VYREX 1.7B LLM", "7.3 tok/s", "Qwen3 QLoRA 4-bit NF4", 73),
+        ("SUPPORT TICKETS AI", "85,900+", "Spots unhappy shoppers", 85),
+        ("RESTAURANT MAPS", "9,550+", "Dining hubs analyzed", 78),
+        ("STOCK FORECAST AI", "185 Mos", "15+ yrs price data", 74),
+        ("OFFLINE CHATBOT", "6 GB GPU", "Runs privately on laptop", 72),
     ]
 
     cards = []
@@ -55,9 +55,9 @@ def build_hud_svg(theme: str, repo_count: int, stars: int) -> str:
         cards.append(
             f'<g>'
             f'<rect x="{x}" y="{cy0}" width="{cw}" height="{ch}" rx="8" fill="{panel}" stroke="{border}"/>'
-            f'<text x="{x + 12}" y="{cy0 + 20}" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700" fill="{muted}">{label}</text>'
-            f'<text x="{x + 12}" y="{cy0 + 44}" font-family="ui-monospace,Consolas,monospace" font-size="16" font-weight="700" fill="{accent}">{val}</text>'
-            f'<text x="{x + 12}" y="{cy0 + 60}" font-family="-apple-system,Segoe UI,sans-serif" font-size="8.8" fill="{muted}">{sub}</text>'
+            f'<text x="{x + 12}" y="{cy0 + 20}" font-family="-apple-system,Segoe UI,sans-serif" font-size="9.5" font-weight="700" fill="{muted}">{label}</text>'
+            f'<text x="{x + 12}" y="{cy0 + 44}" font-family="-apple-system,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="{accent}">{val}</text>'
+            f'<text x="{x + 12}" y="{cy0 + 60}" font-family="-apple-system,Segoe UI,sans-serif" font-size="9" fill="{muted}">{sub}</text>'
             f'<rect x="{x + 12}" y="{cy0 + 69}" width="{cw - 24}" height="4" rx="2" fill="{border}"/>'
             f'<rect x="{x + 12}" y="{cy0 + 69}" width="{bar_w}" height="4" rx="2" fill="{accent2}">'
             f'<animate attributeName="width" from="0" to="{bar_w}" dur="1.2s" fill="freeze"/>'
@@ -65,25 +65,23 @@ def build_hud_svg(theme: str, repo_count: int, stars: int) -> str:
             f'</g>'
         )
 
-    # Radar scanner widget on the left
-    rx, ry = 94, 92
+    rx, ry = 94, 84
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 146" width="800" height="146" role="img" aria-label="AI and ML Engineer Telemetry HUD">'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 146" width="800" height="146" role="img" aria-label="AI and ML Project Highlights Radar">'
         f'<rect x="0.5" y="0.5" width="799" height="145" rx="12" fill="{bg}" stroke="{border}"/>'
-        f'<text x="20" y="25" font-family="ui-monospace,Consolas,monospace" font-size="11" font-weight="700" fill="{accent}">'
-        f'NEURAL TELEMETRY HUD // AI &amp; ML ENGINEER</text>'
+        f'<text x="20" y="25" font-family="-apple-system,Segoe UI,sans-serif" font-size="11.5" font-weight="700" fill="{accent}">'
+        f'AI PROJECT HIGHLIGHTS // REAL-WORLD SCALE</text>'
         f'<circle cx="776" cy="21" r="4" fill="{green}">'
         f'<animate attributeName="opacity" values="1;0.25;1" dur="1.6s" repeatCount="indefinite"/></circle>'
-        f'<text x="765" y="25" text-anchor="end" font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="700" fill="{green}">'
-        f'{repo_count} REPOS · {stars}★ · 6 LIVE APPS</text>'
-        # Radar rings
+        f'<text x="765" y="25" text-anchor="end" font-family="-apple-system,Segoe UI,sans-serif" font-size="10.5" font-weight="700" fill="{green}">'
+        f'{repo_count} PROJECTS · {stars}★ · 6 LIVE WEB APPS</text>'
         f'<rect x="20" y="46" width="150" height="82" rx="8" fill="{panel}" stroke="{border}"/>'
-        f'<circle cx="{rx}" cy="{ry}" r="28" fill="none" stroke="{border}" stroke-width="1"/>'
-        f'<circle cx="{rx}" cy="{ry}" r="17" fill="none" stroke="{border}" stroke-width="1"/>'
-        f'<circle cx="{rx}" cy="{ry}" r="5" fill="{accent}"/>'
-        f'<line x1="{rx}" y1="{ry}" x2="{rx}" y2="{ry - 28}" stroke="{accent}" stroke-width="2" stroke-linecap="round">'
+        f'<circle cx="{rx}" cy="{ry}" r="26" fill="none" stroke="{border}" stroke-width="1"/>'
+        f'<circle cx="{rx}" cy="{ry}" r="15" fill="none" stroke="{border}" stroke-width="1"/>'
+        f'<circle cx="{rx}" cy="{ry}" r="4.5" fill="{accent}"/>'
+        f'<line x1="{rx}" y1="{ry}" x2="{rx}" y2="{ry - 26}" stroke="{accent}" stroke-width="2" stroke-linecap="round">'
         f'<animateTransform attributeName="transform" type="rotate" from="0 {rx} {ry}" to="360 {rx} {ry}" dur="3.6s" repeatCount="indefinite"/></line>'
-        f'<text x="{rx}" y="124" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="8.5" fill="{muted}">SCANNING PIPELINES</text>'
+        f'<text x="{rx}" y="121" text-anchor="middle" font-family="-apple-system,Segoe UI,sans-serif" font-size="9" font-weight="600" fill="{muted}">LIVE AI RADAR</text>'
         f'{"".join(cards)}'
         f'</svg>'
     )

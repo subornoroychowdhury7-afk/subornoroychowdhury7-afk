@@ -1,4 +1,4 @@
-"""Interactive GitHub Profile engine for Neural Arena (Minimax) and Terminal Guestbook."""
+"""Interactive GitHub Profile engine for Tic-Tac-Toe AI game and Visitor Guestbook."""
 
 from __future__ import annotations
 
@@ -89,7 +89,7 @@ def best_ai_move(board: list[str]) -> int:
 
 
 def render_arena_svg(state: dict, theme: str) -> str:
-    """Render theme-aware cyber-HUD SVG for the 3x3 Neural Arena board and scoreboard."""
+    """Render theme-aware plain-English HUD SVG for the 3x3 Tic-Tac-Toe game and scoreboard."""
     dark = theme == "dark"
     bg = "#0D1117" if dark else "#FFFFFF"
     panel = "#161B22" if dark else "#F6F8FA"
@@ -100,7 +100,7 @@ def render_arena_svg(state: dict, theme: str) -> str:
     win_col = "#22C55E" if dark else "#16A34A"
     fg = "#E6EDF3" if dark else "#1F2328"
     muted = "#8B949E" if dark else "#57606A"
-    empty_num = "#30363D" if dark else "#CBD5E1"
+    empty_num = "#94A3B8" if dark else "#64748B"
 
     board: list[str] = state["board"]
     win_line = set(state.get("win_line") or [])
@@ -133,47 +133,47 @@ def render_arena_svg(state: dict, theme: str) -> str:
             )
         else:
             cells_svg.append(
-                f'<text x="{mx}" y="{my + 5}" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" '
-                f'font-size="14" font-weight="700" fill="{empty_num}">{idx + 1}</text>'
+                f'<text x="{mx}" y="{my + 6}" text-anchor="middle" font-family="-apple-system,Segoe UI,sans-serif" '
+                f'font-size="16" font-weight="700" fill="{empty_num}">{idx + 1}</text>'
             )
 
-    last_player = html.escape(str(state.get("last_player", "awaiting challenger")))
+    last_player = html.escape(str(state.get("last_player", "nobody yet")))
     last_action = html.escape(sanitize_message(str(state.get("last_action", "")), max_len=56))
-    status_lbl = "ACTIVE" if state.get("status") == "active" else (
-        "AI VICTORY" if state.get("winner") == "O" else ("CHALLENGER WIN" if state.get("winner") == "X" else "DRAW")
+    status_lbl = "YOUR TURN (X)" if state.get("status") == "active" else (
+        "AI WON" if state.get("winner") == "O" else ("VISITOR WON" if state.get("winner") == "X" else "TIE GAME")
     )
     status_col = accent if state.get("status") == "active" else win_col
 
     rx = 236
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" width="760" height="250" role="img" aria-label="Neural Arena Tic-Tac-Toe HUD">'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" width="760" height="250" role="img" aria-label="Tic-Tac-Toe AI Game Board">'
         f'<rect x="0.5" y="0.5" width="759" height="249" rx="12" fill="{bg}" stroke="{border}"/>'
-        f'<text x="24" y="27" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="700" fill="{accent}">'
-        f'NEURAL ARENA // MINIMAX-O vs CHALLENGER-X</text>'
-        f'<circle cx="716" cy="22" r="4.5" fill="{status_col}">'
+        f'<text x="24" y="27" font-family="-apple-system,Segoe UI,sans-serif" font-size="12.5" font-weight="700" fill="{accent}">'
+        f'TIC-TAC-TOE GAME // YOU (X) vs MY AI (O)</text>'
+        f'<circle cx="722" cy="22" r="4.5" fill="{status_col}">'
         f'<animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/></circle>'
-        f'<text x="704" y="26" text-anchor="end" font-family="ui-monospace,Consolas,monospace" font-size="11" font-weight="700" fill="{status_col}">{status_lbl}</text>'
+        f'<text x="710" y="26" text-anchor="end" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="{status_col}">{status_lbl}</text>'
         f'{"".join(cells_svg)}'
         f'<rect x="{rx}" y="44" width="500" height="184" rx="10" fill="{panel}" stroke="{border}"/>'
-        f'<text x="{rx + 20}" y="72" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="{muted}">SCOREBOARD TELEMETRY</text>'
-        f'<rect x="{rx + 20}" y="84" width="144" height="58" rx="8" fill="{bg}" stroke="{border}"/>'
-        f'<text x="{rx + 92}" y="106" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="10" fill="{o_col}">MINIMAX AI (O)</text>'
-        f'<text x="{rx + 92}" y="131" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="22" font-weight="700" fill="{fg}">{state["ai_wins"]}</text>'
-        f'<rect x="{rx + 178}" y="84" width="144" height="58" rx="8" fill="{bg}" stroke="{border}"/>'
-        f'<text x="{rx + 250}" y="106" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="10" fill="{muted}">DRAWS</text>'
-        f'<text x="{rx + 250}" y="131" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="22" font-weight="700" fill="{fg}">{state["draws"]}</text>'
-        f'<rect x="{rx + 336}" y="84" width="144" height="58" rx="8" fill="{bg}" stroke="{border}"/>'
-        f'<text x="{rx + 408}" y="106" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="10" fill="{x_col}">CHALLENGERS (X)</text>'
-        f'<text x="{rx + 408}" y="131" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="22" font-weight="700" fill="{fg}">{state["human_wins"]}</text>'
-        f'<text x="{rx + 20}" y="170" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="{muted}">LAST CHALLENGER: <tspan fill="{fg}" font-weight="700">{last_player}</tspan> · GAMES: <tspan fill="{accent}" font-weight="700">{state["games"]}</tspan></text>'
-        f'<text x="{rx + 20}" y="194" font-family="ui-monospace,Consolas,monospace" font-size="11.5" fill="{fg}">&gt; {last_action}</text>'
-        f'<text x="{rx + 20}" y="214" font-family="ui-monospace,Consolas,monospace" font-size="10" fill="{muted}">Click any numbered square below to trigger a real GitHub Action turn.</text>'
+        f'<text x="{rx + 20}" y="70" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="{muted}">LIVE SCOREBOARD</text>'
+        f'<rect x="{rx + 20}" y="82" width="144" height="58" rx="8" fill="{bg}" stroke="{border}"/>'
+        f'<text x="{rx + 92}" y="104" text-anchor="middle" font-family="-apple-system,Segoe UI,sans-serif" font-size="10.5" font-weight="700" fill="{o_col}">AI WINS (O)</text>'
+        f'<text x="{rx + 92}" y="130" text-anchor="middle" font-family="-apple-system,Segoe UI,sans-serif" font-size="22" font-weight="700" fill="{fg}">{state["ai_wins"]}</text>'
+        f'<rect x="{rx + 178}" y="82" width="144" height="58" rx="8" fill="{bg}" stroke="{border}"/>'
+        f'<text x="{rx + 250}" y="104" text-anchor="middle" font-family="-apple-system,Segoe UI,sans-serif" font-size="10.5" font-weight="700" fill="{muted}">TIES</text>'
+        f'<text x="{rx + 250}" y="130" text-anchor="middle" font-family="-apple-system,Segoe UI,sans-serif" font-size="22" font-weight="700" fill="{fg}">{state["draws"]}</text>'
+        f'<rect x="{rx + 336}" y="82" width="144" height="58" rx="8" fill="{bg}" stroke="{border}"/>'
+        f'<text x="{rx + 408}" y="104" text-anchor="middle" font-family="-apple-system,Segoe UI,sans-serif" font-size="10.5" font-weight="700" fill="{x_col}">VISITOR WINS (X)</text>'
+        f'<text x="{rx + 408}" y="130" text-anchor="middle" font-family="-apple-system,Segoe UI,sans-serif" font-size="22" font-weight="700" fill="{fg}">{state["human_wins"]}</text>'
+        f'<text x="{rx + 20}" y="168" font-family="-apple-system,Segoe UI,sans-serif" font-size="11.5" fill="{muted}">Last player: <tspan fill="{fg}" font-weight="700">{last_player}</tspan> · Games finished: <tspan fill="{accent}" font-weight="700">{state["games"]}</tspan></text>'
+        f'<text x="{rx + 20}" y="191" font-family="-apple-system,Segoe UI,sans-serif" font-size="12" font-weight="600" fill="{fg}">{last_action}</text>'
+        f'<text x="{rx + 20}" y="213" font-family="-apple-system,Segoe UI,sans-serif" font-size="10.5" fill="{muted}">Click any numbered square below, then click Submit on the next screen.</text>'
         f'</svg>'
     )
 
 
 def render_guestbook_svg(gb: dict, theme: str) -> str:
-    """Render theme-aware holographic terminal guestbook SVG."""
+    """Render theme-aware plain-English Visitor Guestbook SVG."""
     dark = theme == "dark"
     bg = "#0D1117" if dark else "#FFFFFF"
     panel = "#161B22" if dark else "#F6F8FA"
@@ -185,36 +185,36 @@ def render_guestbook_svg(gb: dict, theme: str) -> str:
 
     entries = gb.get("entries", [])[:5]
     rows_svg = []
-    y0 = 70
+    y0 = 68
     for i, item in enumerate(entries):
         y = y0 + i * 28
         user = html.escape(sanitize_username(str(item.get("user", "visitor")).lstrip("@")))
         date_str = html.escape(str(item.get("date", ""))[:10])
         msg = html.escape(sanitize_message(str(item.get("message", "")), max_len=58))
         rows_svg.append(
-            f'<text x="24" y="{y}" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5">'
-            f'<tspan fill="{muted}">[{date_str}] </tspan>'
+            f'<text x="24" y="{y}" font-family="-apple-system,Segoe UI,sans-serif" font-size="12">'
+            f'<tspan fill="{muted}">{date_str} · </tspan>'
             f'<tspan fill="{accent}" font-weight="700">{user}</tspan>'
-            f'<tspan fill="{muted}">:~$ </tspan>'
+            f'<tspan fill="{muted}">: </tspan>'
             f'<tspan fill="{fg}">{msg}</tspan>'
             f'</text>'
         )
 
-    cursor_y = y0 + len(entries) * 28
+    cursor_y = y0 + len(entries) * 28 + 4
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 226" width="760" height="226" role="img" aria-label="Holographic Terminal Guestbook">'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 226" width="760" height="226" role="img" aria-label="Visitor Guestbook Messages">'
         f'<rect x="0.5" y="0.5" width="759" height="225" rx="12" fill="{bg}" stroke="{border}"/>'
         f'<rect x="1" y="1" width="758" height="36" rx="11" fill="{panel}"/>'
         f'<circle cx="22" cy="19" r="5" fill="#FF5F56"/>'
         f'<circle cx="38" cy="19" r="5" fill="#FFBD2E"/>'
         f'<circle cx="54" cy="19" r="5" fill="#27C93F"/>'
-        f'<text x="74" y="23" font-family="ui-monospace,Consolas,monospace" font-size="11.5" font-weight="700" fill="{fg}">'
-        f'suborno@neural-hub:~/guestbook — LIVE SIGNALS ({gb.get("total_visitors", len(entries))})</text>'
-        f'<text x="738" y="23" text-anchor="end" font-family="ui-monospace,Consolas,monospace" font-size="10.5" font-weight="700" fill="{green}">● RECEIVING</text>'
+        f'<text x="74" y="23" font-family="-apple-system,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="{fg}">'
+        f'Visitor Guestbook — Recent Messages ({gb.get("total_visitors", len(entries))})</text>'
+        f'<text x="738" y="23" text-anchor="end" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="{green}">● ONLINE</text>'
         f'{"".join(rows_svg)}'
-        f'<text x="24" y="{min(cursor_y, 206)}" font-family="ui-monospace,Consolas,monospace" font-size="11.5" fill="{accent}">'
-        f'visitor@github:~$ _'
-        f'<animate attributeName="opacity" values="1;0;1" dur="1.1s" repeatCount="indefinite"/></text>'
+        f'<text x="24" y="{min(cursor_y, 206)}" font-family="-apple-system,Segoe UI,sans-serif" font-size="11.5" font-weight="600" fill="{accent}">'
+        f'Want to say hi? Click "Write in Guestbook" above! _'
+        f'<animate attributeName="opacity" values="1;0.35;1" dur="1.6s" repeatCount="indefinite"/></text>'
         f'</svg>'
     )
 
@@ -230,33 +230,39 @@ def render_arena_markdown(state: dict) -> str:
             idx = r * 3 + c
             val = board[idx]
             if val != " ":
-                cells.append(f"**` {val} `**")
+                cells.append(f'<td align="center" width="110"><strong>{val}</strong></td>')
             elif state.get("status") != "active":
-                cells.append("` · `")
+                cells.append('<td align="center" width="110">·</td>')
             else:
                 title = quote(f"arena: move {idx + 1}")
-                body = quote("Just click **Submit new issue** below — GitHub Actions will play your move and the Minimax AI response automatically!")
-                cells.append(f"[**` {idx + 1} `**]({base}?title={title}&body={body})")
-        rows.append(f"| {' | '.join(cells)} |")
+                body = quote(
+                    "Step 2 of 2: Just click the green Submit / Create button on this page! "
+                    "My automated bot will play your move, let the AI respond, and update my profile in ~15 seconds."
+                )
+                cells.append(f'<td align="center" width="110"><a href="{base}?title={title}&amp;body={body}"><strong>Play {idx + 1}</strong></a></td>')
+        rows.append(f'  <tr>{"".join(cells)}</tr>')
 
     reset_title = quote("arena: reset")
-    reset_body = quote("Click **Submit new issue** to reset the Neural Arena board for a fresh match!")
+    reset_body = quote("Click the green Submit / Create button to clear the Tic-Tac-Toe board for a fresh match!")
     reset_link = f"{base}?title={reset_title}&body={reset_body}"
 
-    gb_title = quote("guestbook: Hello Suborno! Great AI/ML profile.")
-    gb_body = quote("Edit the text after `guestbook:` in the title above, then click **Submit new issue** to appear on the live terminal feed!")
+    gb_title = quote("guestbook: Hi Suborno! Great AI projects.")
+    gb_body = quote(
+        "Replace the text after 'guestbook:' in the Title box above with your own note, "
+        "then click the green Submit / Create button to post it to my profile!"
+    )
     gb_link = f"{base}?title={gb_title}&body={gb_body}"
 
     lines = [
         ARENA_START,
         '<div align="center">',
         "",
-        "| Play X | Click Square | Submit Issue |",
-        "| :---: | :---: | :---: |",
+        "<table>",
         *rows,
+        "</table>",
         "",
-        f'<a href="{reset_link}"><img src="https://img.shields.io/badge/NEW_GAME-Reset_Board-0284C7?style=for-the-badge&labelColor=0F172A" alt="Reset Neural Arena board" height="28" /></a> '
-        f'<a href="{gb_link}"><img src="https://img.shields.io/badge/PING_TERMINAL-Sign_Guestbook-0369A1?style=for-the-badge&logo=github&logoColor=white&labelColor=0F172A" alt="Sign Holographic Guestbook" height="28" /></a>',
+        f'<a href="{reset_link}"><img src="https://img.shields.io/badge/NEW_GAME-Start_Over-0284C7?style=for-the-badge&labelColor=0F172A" alt="Start a new Tic-Tac-Toe game" height="28" /></a> '
+        f'<a href="{gb_link}"><img src="https://img.shields.io/badge/GUESTBOOK-Write_a_Message-0369A1?style=for-the-badge&logo=github&logoColor=white&labelColor=0F172A" alt="Write a message in the Visitor Guestbook" height="28" /></a>',
         "",
         "</div>",
         ARENA_END,
@@ -276,7 +282,7 @@ def update_readme_arena(readme_path: Path, state: dict) -> None:
 
 
 def handle_arena_command(state: dict, issue_title: str, author: str) -> str:
-    """Process an arena issue command and mutate state; return markdown reply text."""
+    """Process an arena issue command and mutate state; return friendly reply text."""
     player = sanitize_username(author)
     cmd = issue_title.strip().lower()
 
@@ -286,23 +292,23 @@ def handle_arena_command(state: dict, issue_title: str, author: str) -> str:
         state["winner"] = None
         state["win_line"] = None
         state["last_player"] = player
-        state["last_action"] = f"{player} reset the board — your turn (X)!"
-        return f"Board reset by {player}! Square 1–9 is open — return to the profile README to play."
+        state["last_action"] = f"{player} started a new game! Pick square 1-9."
+        return f"Fresh board ready! {player} started a new game — go back to my profile and pick any square (1–9)."
 
     m = re.match(r"arena:\s*(?:move\s*)?([1-9])\b", cmd)
     if not m:
         return (
-            f"Hi {player}! To make a move, use title `arena: move <1-9>` (or `arena: reset`). "
+            f"Hi {player}! To play, click a Play button on my profile (or use title `arena: move 1`..`9`). "
             "No changes were made."
         )
 
     pos = int(m.group(1)) - 1
     if state.get("status") != "active":
-        return f"This match has already ended (`{state.get('winner')}`). Click **New Game** on the README to start a fresh match!"
+        return f"This game already finished ({state.get('winner')}). Click **Start Over** on my profile to play again!"
 
     board: list[str] = state["board"]
     if board[pos] != " ":
-        return f"Square `{pos + 1}` is already occupied by `{board[pos]}`. Pick an open numbered square on the README!"
+        return f"Square `{pos + 1}` is already taken by `{board[pos]}`. Go back and pick an open square!"
 
     board[pos] = "X"
     winner, line = check_winner(board)
@@ -314,7 +320,7 @@ def handle_arena_command(state: dict, issue_title: str, author: str) -> str:
         state["win_line"] = line
         state["last_player"] = player
         state["last_action"] = f"{player} played {pos + 1} and beat the AI!"
-        return f"GG {player}! You played square `{pos + 1}` and **won**! Scoreboard updated on the profile README."
+        return f"Amazing, {player}! You played square `{pos + 1}` and **won**! The scoreboard is updated on my profile."
 
     if winner == "draw":
         state["draws"] += 1
@@ -323,8 +329,8 @@ def handle_arena_command(state: dict, issue_title: str, author: str) -> str:
         state["winner"] = "draw"
         state["win_line"] = None
         state["last_player"] = player
-        state["last_action"] = f"{player} played {pos + 1} — match ended in a Draw!"
-        return f"Well played {player}! You played square `{pos + 1}` and forced a **Draw** against Minimax AI."
+        state["last_action"] = f"{player} played {pos + 1} — Tie game!"
+        return f"Nice match, {player}! You played square `{pos + 1}` and forced a **Tie** against the AI."
 
     ai_pos = best_ai_move(board)
     board[ai_pos] = "O"
@@ -336,8 +342,8 @@ def handle_arena_command(state: dict, issue_title: str, author: str) -> str:
         state["status"] = "finished"
         state["winner"] = "O"
         state["win_line"] = line
-        state["last_action"] = f"{player}→{pos + 1} | Minimax AI→{ai_pos + 1} (AI wins!)"
-        return f"Move recorded: {player} played `{pos + 1}`, **Minimax AI played `{ai_pos + 1}` and won!** Click New Game on the profile for a rematch."
+        state["last_action"] = f"{player} chose {pos + 1}, AI chose {ai_pos + 1} — AI wins!"
+        return f"Move saved! You played `{pos + 1}`, **AI played `{ai_pos + 1}` and won!** Click **Start Over** on my profile for a rematch."
 
     if winner == "draw":
         state["draws"] += 1
@@ -345,20 +351,20 @@ def handle_arena_command(state: dict, issue_title: str, author: str) -> str:
         state["status"] = "finished"
         state["winner"] = "draw"
         state["win_line"] = None
-        state["last_action"] = f"{player}→{pos + 1} | AI→{ai_pos + 1} (Draw!)"
-        return f"Move recorded: {player} played `{pos + 1}`, AI played `{ai_pos + 1}` — **Draw!**"
+        state["last_action"] = f"{player} chose {pos + 1}, AI chose {ai_pos + 1} — Tie!"
+        return f"Move saved! You played `{pos + 1}`, AI played `{ai_pos + 1}` — **Tie game!**"
 
-    state["last_action"] = f"{player}→{pos + 1} | Minimax AI→{ai_pos + 1} (Your turn!)"
-    return f"Move recorded! {player} played `{pos + 1}`, **Minimax AI countered at `{ai_pos + 1}`**. Check the updated board on my profile!"
+    state["last_action"] = f"{player} chose {pos + 1}, AI chose {ai_pos + 1} — your turn!"
+    return f"Move saved, {player}! You played `{pos + 1}` and **my AI played `{ai_pos + 1}`**. Return to my profile and refresh to make your next move!"
 
 
 def handle_guestbook_command(gb: dict, issue_title: str, issue_body: str, author: str) -> str:
     """Process a guestbook issue command and update recent entries."""
     player = sanitize_username(author)
     raw_msg = re.sub(r"^(?:guestbook|ping)\s*:\s*", "", issue_title.strip(), flags=re.I)
-    if not raw_msg or raw_msg.lower() == "hello suborno! great ai/ml profile." and issue_body.strip():
+    if (not raw_msg or raw_msg.lower() == "hi suborno! great ai projects.") and issue_body.strip():
         candidate = issue_body.strip().splitlines()[0]
-        if not candidate.lower().startswith("edit the text"):
+        if not candidate.lower().startswith("replace the text"):
             raw_msg = candidate or raw_msg
     msg = sanitize_message(raw_msg, max_len=58)
     today = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
@@ -367,7 +373,7 @@ def handle_guestbook_command(gb: dict, issue_title: str, issue_body: str, author
     entries.insert(0, {"user": player, "date": today, "message": msg})
     gb["entries"] = entries[:30]
     gb["total_visitors"] = int(gb.get("total_visitors", 0)) + 1
-    return f"Signal received, {player}! Logged `{msg}` to my holographic terminal guestbook."
+    return f"Thanks for saying hi, {player}! Your note `{msg}` is now live on my profile Guestbook."
 
 
 def sync_all_assets(root: Path) -> None:

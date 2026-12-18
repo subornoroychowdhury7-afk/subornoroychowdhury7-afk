@@ -43,11 +43,11 @@ def test_arena_gameplay_and_reset(tmp_path: Path):
 
     # Occupied square rejects cleanly
     dup = hub.handle_arena_command(state, "arena: move 1", "other")
-    assert "already occupied" in dup
+    assert "already taken" in dup
 
     # Reset clears board
     rst = hub.handle_arena_command(state, "arena: reset", "octo-cat")
-    assert "reset" in rst.lower()
+    assert "new game" in rst.lower()
     assert state["board"] == [" "] * 9
     assert state["status"] == "active"
 
@@ -60,7 +60,7 @@ def test_guestbook_sanitization_and_valid_xml():
         "",
         "bad<user>_name!123",
     )
-    assert "Signal received" in reply
+    assert "Thanks for saying hi" in reply
     entry = gb["entries"][0]
     assert entry["user"] == "@badusername123"
     assert "<" not in entry["message"] and ">" not in entry["message"]
@@ -98,5 +98,5 @@ def test_readme_marker_replacement(tmp_path: Path):
     hub.update_readme_arena(readme, state)
     out = readme.read_text(encoding="utf-8")
     assert "Top" in out and "Bottom" in out
-    assert "**` X `**" in out
+    assert "<strong>X</strong>" in out
     assert "arena%3A%20move%202" in out
