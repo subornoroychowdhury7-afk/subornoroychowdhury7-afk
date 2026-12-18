@@ -1,21 +1,21 @@
 {
   "board": [
     "X",
-    " ",
+    "O",
     " ",
     " ",
     "O",
     " ",
     " ",
     " ",
-    " "
+    "X"
   ],
   "ai_wins": 0,
   "human_wins": 0,
   "draws": 0,
   "games": 0,
   "last_player": "@subornoroychowdhury7-afk",
-  "last_action": "@subornoroychowdhury7-afk\u21921 | Minimax AI\u21925 (Your turn!)",
+  "last_action": "@subornoroychowdhury7-afk\u21929 | Minimax AI\u21922 (Your turn!)",
   "status": "active",
   "winner": null,
   "win_line": null
