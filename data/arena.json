@@ -1,0 +1,12 @@
+{
+  "board": [" ", " ", " ", " ", " ", " ", " ", " ", " "],
+  "ai_wins": 0,
+  "human_wins": 0,
+  "draws": 0,
+  "games": 0,
+  "last_player": "awaiting challenger",
+  "last_action": "Neural Arena initialized — click square [1–9] to open as X!",
+  "status": "active",
+  "winner": null,
+  "win_line": null
+}

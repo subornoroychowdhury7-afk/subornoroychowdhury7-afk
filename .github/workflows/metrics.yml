@@ -106,13 +106,19 @@ jobs:
                   print(f"Kept existing {filename} (all mirrors failed validation)")
           PY
 
+      - name: Refresh Cyber-HUD telemetry SVGs
+        env:
+          GH_USERNAME: ${{ github.repository_owner }}
+          REPO_ROOT: ${{ github.workspace }}
+        run: python scripts/render_hud.py
+
       - name: Commit updated analytics SVGs
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/stats-light.svg assets/stats-dark.svg assets/langs-light.svg assets/langs-dark.svg assets/streak-light.svg assets/streak-dark.svg assets/summary-light.svg assets/summary-dark.svg
+          git add assets/stats-light.svg assets/stats-dark.svg assets/langs-light.svg assets/langs-dark.svg assets/streak-light.svg assets/streak-dark.svg assets/summary-light.svg assets/summary-dark.svg assets/hud-light.svg assets/hud-dark.svg
           if ! git diff --staged --quiet; then
-            git commit -m "chore(assets): refresh GitHub analytics SVGs"
+            git commit -m "chore(assets): refresh GitHub analytics SVGs [skip ci]"
             git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
             git push
           fi
