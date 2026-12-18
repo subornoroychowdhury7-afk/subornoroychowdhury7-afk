@@ -3,9 +3,9 @@
 <!-- SECTION 1: HERO -->
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Syne&weight=800&size=26&duration=3000&pause=900&color=00E5FF&center=true&vCenter=true&width=820&height=54&lines=SUBORNO+ROY+CHOWDHURY;AI+%2F+ML+ENGINEER;LLMs+%E2%80%A2+RAG+%E2%80%A2+NLP+%26+TABULAR+ML;GEOSPATIAL+ANALYTICS+%26+SHAP;TURNING+DATA+INTO+LIVE+SYSTEMS" />
-    <source media="(prefers-color-scheme: light)" srcset="https://readme-typing-svg.demolab.com?font=Syne&weight=800&size=26&duration=3000&pause=900&color=0284C7&center=true&vCenter=true&width=820&height=54&lines=SUBORNO+ROY+CHOWDHURY;AI+%2F+ML+ENGINEER;LLMs+%E2%80%A2+RAG+%E2%80%A2+NLP+%26+TABULAR+ML;GEOSPATIAL+ANALYTICS+%26+SHAP;TURNING+DATA+INTO+LIVE+SYSTEMS" />
-    <img src="https://readme-typing-svg.demolab.com?font=Syne&weight=800&size=26&duration=3000&pause=900&color=0284C7&center=true&vCenter=true&width=820&height=54&lines=SUBORNO+ROY+CHOWDHURY;AI+%2F+ML+ENGINEER;LLMs+%E2%80%A2+RAG+%E2%80%A2+NLP+%26+TABULAR+ML;GEOSPATIAL+ANALYTICS+%26+SHAP;TURNING+DATA+INTO+LIVE+SYSTEMS" alt="Suborno Roy Chowdhury — AI / ML Engineer animated header" width="820" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Syne&weight=800&size=24&duration=3000&pause=900&color=00E5FF&center=true&vCenter=true&width=840&height=52&lines=SUBORNO+ROY+CHOWDHURY;AI+%2F+ML+ENGINEER;LLMs+%E2%80%A2+RAG+%E2%80%A2+TABULAR+%26+NLP;GEOSPATIAL+ANALYTICS+%26+SHAP;TURNING+DATA+INTO+LIVE+APPS" />
+    <source media="(prefers-color-scheme: light)" srcset="https://readme-typing-svg.demolab.com?font=Syne&weight=800&size=24&duration=3000&pause=900&color=0284C7&center=true&vCenter=true&width=840&height=52&lines=SUBORNO+ROY+CHOWDHURY;AI+%2F+ML+ENGINEER;LLMs+%E2%80%A2+RAG+%E2%80%A2+TABULAR+%26+NLP;GEOSPATIAL+ANALYTICS+%26+SHAP;TURNING+DATA+INTO+LIVE+APPS" />
+    <img src="https://readme-typing-svg.demolab.com?font=Syne&weight=800&size=24&duration=3000&pause=900&color=0284C7&center=true&vCenter=true&width=840&height=52&lines=SUBORNO+ROY+CHOWDHURY;AI+%2F+ML+ENGINEER;LLMs+%E2%80%A2+RAG+%E2%80%A2+TABULAR+%26+NLP;GEOSPATIAL+ANALYTICS+%26+SHAP;TURNING+DATA+INTO+LIVE+APPS" alt="Suborno Roy Chowdhury — AI / ML Engineer animated header" width="840" />
   </picture>
 
   <p>
