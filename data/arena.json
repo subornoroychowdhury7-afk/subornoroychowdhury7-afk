@@ -1,10 +1,10 @@
 {
   "board": [
+    "X",
     " ",
     " ",
     " ",
-    " ",
-    " ",
+    "O",
     " ",
     " ",
     " ",
@@ -14,8 +14,8 @@
   "human_wins": 0,
   "draws": 0,
   "games": 0,
-  "last_player": "nobody yet",
-  "last_action": "Game ready! Pick square 1-9 below to play as X.",
+  "last_player": "@subornoroychowdhury7-afk",
+  "last_action": "@subornoroychowdhury7-afk chose 1, AI chose 5 \u2014 your turn!",
   "status": "active",
   "winner": null,
   "win_line": null
