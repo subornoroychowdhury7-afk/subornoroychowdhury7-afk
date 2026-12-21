@@ -6,17 +6,21 @@
     " ",
     "O",
     " ",
-    " ",
-    " ",
+    "X",
+    "O",
     "X"
   ],
-  "ai_wins": 0,
+  "ai_wins": 1,
   "human_wins": 0,
   "draws": 0,
-  "games": 0,
+  "games": 1,
   "last_player": "@subornoroychowdhury7-afk",
-  "last_action": "@subornoroychowdhury7-afk chose 9, AI chose 2 \u2014 your turn!",
-  "status": "active",
-  "winner": null,
-  "win_line": null
+  "last_action": "@subornoroychowdhury7-afk chose 7, AI chose 8 \u2014 AI wins!",
+  "status": "finished",
+  "winner": "O",
+  "win_line": [
+    1,
+    4,
+    7
+  ]
 }
