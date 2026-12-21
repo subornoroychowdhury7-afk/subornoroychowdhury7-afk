@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import hashlib
 import html
 import json
 import os
@@ -138,7 +139,7 @@ def render_arena_svg(state: dict, theme: str) -> str:
             )
 
     last_player = html.escape(str(state.get("last_player", "nobody yet")))
-    last_action = html.escape(sanitize_message(str(state.get("last_action", "")), max_len=56))
+    last_action = html.escape(sanitize_message(str(state.get("last_action", "")), max_len=66))
     status_lbl = "YOUR TURN (X)" if state.get("status") == "active" else (
         "AI WON" if state.get("winner") == "O" else ("VISITOR WON" if state.get("winner") == "X" else "TIE GAME")
     )
@@ -257,6 +258,19 @@ def render_arena_markdown(state: dict) -> str:
         ARENA_START,
         '<div align="center">',
         "",
+    ]
+    if state.get("status") != "active":
+        winner = state.get("winner")
+        end_msg = (
+            "Match finished — AI won!"
+            if winner == "O"
+            else ("Match finished — You beat the AI!" if winner == "X" else "Match finished — Tie game!")
+        )
+        lines.extend([
+            f"<p><strong>{end_msg}</strong> Click <strong>Start Over</strong> below for a new round.</p>",
+            "",
+        ])
+    lines.extend([
         "<table>",
         *rows,
         "</table>",
@@ -266,8 +280,26 @@ def render_arena_markdown(state: dict) -> str:
         "",
         "</div>",
         ARENA_END,
-    ]
+    ])
     return "\n".join(lines)
+
+
+def update_readme_svg_urls(readme_path: Path, versions: dict[str, str]) -> None:
+    """Point arena/guestbook SVG URLs at raw.githubusercontent.com with ?v=<hash> to bust GitHub Camo cache."""
+    content = readme_path.read_text(encoding="utf-8")
+    updated = content
+    for name, ver in versions.items():
+        # Matches either local ./assets/<name>-(light|dark).svg or raw URL with optional ?v=...
+        pattern = re.compile(
+            rf'(?:\./assets/|https://raw\.githubusercontent\.com/{re.escape(REPO)}/main/assets/)'
+            rf'({re.escape(name)}-(?:light|dark)\.svg)(?:\?v=[A-Za-z0-9_-]+)?'
+        )
+        updated = pattern.sub(
+            rf'https://raw.githubusercontent.com/{REPO}/main/assets/\1?v={ver}',
+            updated,
+        )
+    if updated != content:
+        readme_path.write_text(updated, encoding="utf-8")
 
 
 def update_readme_arena(readme_path: Path, state: dict) -> None:
@@ -292,7 +324,7 @@ def handle_arena_command(state: dict, issue_title: str, author: str) -> str:
         state["winner"] = None
         state["win_line"] = None
         state["last_player"] = player
-        state["last_action"] = f"{player} started a new game! Pick square 1-9."
+        state["last_action"] = "Fresh board ready! Pick square 1-9 below to play."
         return f"Fresh board ready! {player} started a new game — go back to my profile and pick any square (1–9)."
 
     m = re.match(r"arena:\s*(?:move\s*)?([1-9])\b", cmd)
@@ -319,7 +351,7 @@ def handle_arena_command(state: dict, issue_title: str, author: str) -> str:
         state["winner"] = "X"
         state["win_line"] = line
         state["last_player"] = player
-        state["last_action"] = f"{player} played {pos + 1} and beat the AI!"
+        state["last_action"] = f"Square {pos + 1} (X) — You beat the AI!"
         return f"Amazing, {player}! You played square `{pos + 1}` and **won**! The scoreboard is updated on my profile."
 
     if winner == "draw":
@@ -329,7 +361,7 @@ def handle_arena_command(state: dict, issue_title: str, author: str) -> str:
         state["winner"] = "draw"
         state["win_line"] = None
         state["last_player"] = player
-        state["last_action"] = f"{player} played {pos + 1} — Tie game!"
+        state["last_action"] = f"Square {pos + 1} (X) — Tie game!"
         return f"Nice match, {player}! You played square `{pos + 1}` and forced a **Tie** against the AI."
 
     ai_pos = best_ai_move(board)
@@ -342,7 +374,7 @@ def handle_arena_command(state: dict, issue_title: str, author: str) -> str:
         state["status"] = "finished"
         state["winner"] = "O"
         state["win_line"] = line
-        state["last_action"] = f"{player} chose {pos + 1}, AI chose {ai_pos + 1} — AI wins!"
+        state["last_action"] = f"You chose {pos + 1}, AI chose {ai_pos + 1} — AI wins!"
         return f"Move saved! You played `{pos + 1}`, **AI played `{ai_pos + 1}` and won!** Click **Start Over** on my profile for a rematch."
 
     if winner == "draw":
@@ -351,10 +383,10 @@ def handle_arena_command(state: dict, issue_title: str, author: str) -> str:
         state["status"] = "finished"
         state["winner"] = "draw"
         state["win_line"] = None
-        state["last_action"] = f"{player} chose {pos + 1}, AI chose {ai_pos + 1} — Tie!"
+        state["last_action"] = f"You chose {pos + 1}, AI chose {ai_pos + 1} — Tie game!"
         return f"Move saved! You played `{pos + 1}`, AI played `{ai_pos + 1}` — **Tie game!**"
 
-    state["last_action"] = f"{player} chose {pos + 1}, AI chose {ai_pos + 1} — your turn!"
+    state["last_action"] = f"You chose {pos + 1}, AI chose {ai_pos + 1} — Your turn!"
     return f"Move saved, {player}! You played `{pos + 1}` and **my AI played `{ai_pos + 1}`**. Return to my profile and refresh to make your next move!"
 
 
@@ -386,13 +418,20 @@ def sync_all_assets(root: Path) -> None:
     arena = json.loads(arena_path.read_text(encoding="utf-8"))
     gb = json.loads(gb_path.read_text(encoding="utf-8"))
 
+    versions: dict[str, str] = {}
     for theme in ("light", "dark"):
-        (assets / f"arena-{theme}.svg").write_text(render_arena_svg(arena, theme), encoding="utf-8")
-        (assets / f"guestbook-{theme}.svg").write_text(render_guestbook_svg(gb, theme), encoding="utf-8")
+        arena_svg = render_arena_svg(arena, theme)
+        gb_svg = render_guestbook_svg(gb, theme)
+        (assets / f"arena-{theme}.svg").write_text(arena_svg, encoding="utf-8")
+        (assets / f"guestbook-{theme}.svg").write_text(gb_svg, encoding="utf-8")
+        if theme == "dark":
+            versions["arena"] = hashlib.sha256(arena_svg.encode("utf-8")).hexdigest()[:8]
+            versions["guestbook"] = hashlib.sha256(gb_svg.encode("utf-8")).hexdigest()[:8]
 
     readme = root / "README.md"
     if readme.exists() and ARENA_START in readme.read_text(encoding="utf-8"):
         update_readme_arena(readme, arena)
+        update_readme_svg_urls(readme, versions)
 
 
 def main() -> None:

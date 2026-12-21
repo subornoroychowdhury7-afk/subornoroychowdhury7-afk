@@ -41,6 +41,24 @@ def test_arena_gameplay_and_reset(tmp_path: Path):
     assert state["board"][0] == "X"
     assert state["board"][4] == "O"  # optimal center counter
 
+    # Long username must not truncate last_action mid-word
+    fresh_state = {
+        "board": [" "] * 9,
+        "ai_wins": 0,
+        "human_wins": 0,
+        "draws": 0,
+        "games": 0,
+        "last_player": "none",
+        "last_action": "",
+        "status": "active",
+        "winner": None,
+        "win_line": None,
+    }
+    long_reply = hub.handle_arena_command(fresh_state, "arena: move 1", "subornoroychowdhury7-afk")
+    assert "Your turn!" in long_reply or "your next move!" in long_reply
+    assert fresh_state["last_action"] == "You chose 1, AI chose 5 — Your turn!"
+    assert len(fresh_state["last_action"]) <= 50
+
     # Occupied square rejects cleanly
     dup = hub.handle_arena_command(state, "arena: move 1", "other")
     assert "already taken" in dup
@@ -100,3 +118,26 @@ def test_readme_marker_replacement(tmp_path: Path):
     assert "Top" in out and "Bottom" in out
     assert "<strong>X</strong>" in out
     assert "arena%3A%20move%202" in out
+
+    # Finished state includes clear Start Over callout
+    finished_md = hub.render_arena_markdown({"board": ["O"] * 9, "status": "finished", "winner": "O"})
+    assert "Match finished" in finished_md
+    assert "Start Over" in finished_md
+
+
+def test_svg_cache_busting_urls(tmp_path: Path):
+    readme = tmp_path / "README.md"
+    readme.write_text(
+        '<source media="(prefers-color-scheme: dark)" srcset="./assets/arena-dark.svg" />\n'
+        '<img src="./assets/guestbook-light.svg" />',
+        encoding="utf-8",
+    )
+    hub.update_readme_svg_urls(readme, {"arena": "11223344", "guestbook": "aabbccdd"})
+    first = readme.read_text(encoding="utf-8")
+    assert f"https://raw.githubusercontent.com/{hub.REPO}/main/assets/arena-dark.svg?v=11223344" in first
+    assert f"https://raw.githubusercontent.com/{hub.REPO}/main/assets/guestbook-light.svg?v=aabbccdd" in first
+
+    hub.update_readme_svg_urls(readme, {"arena": "99887766", "guestbook": "aabbccdd"})
+    second = readme.read_text(encoding="utf-8")
+    assert "arena-dark.svg?v=99887766" in second
+    assert "11223344" not in second

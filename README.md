@@ -67,9 +67,9 @@ Anyone visiting this page can play a real game of **Tic-Tac-Toe** against my und
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/arena-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/arena-light.svg" />
-    <img src="./assets/arena-light.svg" alt="Interactive Tic-Tac-Toe game board and live scoreboard" width="760" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/subornoroychowdhury7-afk/subornoroychowdhury7-afk/main/assets/arena-dark.svg?v=20ee6b42" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/subornoroychowdhury7-afk/subornoroychowdhury7-afk/main/assets/arena-light.svg?v=20ee6b42" />
+    <img src="https://raw.githubusercontent.com/subornoroychowdhury7-afk/subornoroychowdhury7-afk/main/assets/arena-light.svg?v=20ee6b42" alt="Interactive Tic-Tac-Toe game board and live scoreboard" width="760" />
   </picture>
 </p>
 
@@ -77,9 +77,9 @@ Anyone visiting this page can play a real game of **Tic-Tac-Toe** against my und
 <div align="center">
 
 <table>
-  <tr><td align="center" width="110"><strong>X</strong></td><td align="center" width="110"><strong>O</strong></td><td align="center" width="110">·</td></tr>
-  <tr><td align="center" width="110">·</td><td align="center" width="110"><strong>O</strong></td><td align="center" width="110">·</td></tr>
-  <tr><td align="center" width="110"><strong>X</strong></td><td align="center" width="110"><strong>O</strong></td><td align="center" width="110"><strong>X</strong></td></tr>
+  <tr><td align="center" width="110"><a href="https://github.com/subornoroychowdhury7-afk/subornoroychowdhury7-afk/issues/new?title=arena%3A%20move%201&amp;body=Step%202%20of%202%3A%20Just%20click%20the%20green%20Submit%20/%20Create%20button%20on%20this%20page%21%20My%20automated%20bot%20will%20play%20your%20move%2C%20let%20the%20AI%20respond%2C%20and%20update%20my%20profile%20in%20~15%20seconds."><strong>Play 1</strong></a></td><td align="center" width="110"><a href="https://github.com/subornoroychowdhury7-afk/subornoroychowdhury7-afk/issues/new?title=arena%3A%20move%202&amp;body=Step%202%20of%202%3A%20Just%20click%20the%20green%20Submit%20/%20Create%20button%20on%20this%20page%21%20My%20automated%20bot%20will%20play%20your%20move%2C%20let%20the%20AI%20respond%2C%20and%20update%20my%20profile%20in%20~15%20seconds."><strong>Play 2</strong></a></td><td align="center" width="110"><a href="https://github.com/subornoroychowdhury7-afk/subornoroychowdhury7-afk/issues/new?title=arena%3A%20move%203&amp;body=Step%202%20of%202%3A%20Just%20click%20the%20green%20Submit%20/%20Create%20button%20on%20this%20page%21%20My%20automated%20bot%20will%20play%20your%20move%2C%20let%20the%20AI%20respond%2C%20and%20update%20my%20profile%20in%20~15%20seconds."><strong>Play 3</strong></a></td></tr>
+  <tr><td align="center" width="110"><a href="https://github.com/subornoroychowdhury7-afk/subornoroychowdhury7-afk/issues/new?title=arena%3A%20move%204&amp;body=Step%202%20of%202%3A%20Just%20click%20the%20green%20Submit%20/%20Create%20button%20on%20this%20page%21%20My%20automated%20bot%20will%20play%20your%20move%2C%20let%20the%20AI%20respond%2C%20and%20update%20my%20profile%20in%20~15%20seconds."><strong>Play 4</strong></a></td><td align="center" width="110"><a href="https://github.com/subornoroychowdhury7-afk/subornoroychowdhury7-afk/issues/new?title=arena%3A%20move%205&amp;body=Step%202%20of%202%3A%20Just%20click%20the%20green%20Submit%20/%20Create%20button%20on%20this%20page%21%20My%20automated%20bot%20will%20play%20your%20move%2C%20let%20the%20AI%20respond%2C%20and%20update%20my%20profile%20in%20~15%20seconds."><strong>Play 5</strong></a></td><td align="center" width="110"><a href="https://github.com/subornoroychowdhury7-afk/subornoroychowdhury7-afk/issues/new?title=arena%3A%20move%206&amp;body=Step%202%20of%202%3A%20Just%20click%20the%20green%20Submit%20/%20Create%20button%20on%20this%20page%21%20My%20automated%20bot%20will%20play%20your%20move%2C%20let%20the%20AI%20respond%2C%20and%20update%20my%20profile%20in%20~15%20seconds."><strong>Play 6</strong></a></td></tr>
+  <tr><td align="center" width="110"><a href="https://github.com/subornoroychowdhury7-afk/subornoroychowdhury7-afk/issues/new?title=arena%3A%20move%207&amp;body=Step%202%20of%202%3A%20Just%20click%20the%20green%20Submit%20/%20Create%20button%20on%20this%20page%21%20My%20automated%20bot%20will%20play%20your%20move%2C%20let%20the%20AI%20respond%2C%20and%20update%20my%20profile%20in%20~15%20seconds."><strong>Play 7</strong></a></td><td align="center" width="110"><a href="https://github.com/subornoroychowdhury7-afk/subornoroychowdhury7-afk/issues/new?title=arena%3A%20move%208&amp;body=Step%202%20of%202%3A%20Just%20click%20the%20green%20Submit%20/%20Create%20button%20on%20this%20page%21%20My%20automated%20bot%20will%20play%20your%20move%2C%20let%20the%20AI%20respond%2C%20and%20update%20my%20profile%20in%20~15%20seconds."><strong>Play 8</strong></a></td><td align="center" width="110"><a href="https://github.com/subornoroychowdhury7-afk/subornoroychowdhury7-afk/issues/new?title=arena%3A%20move%209&amp;body=Step%202%20of%202%3A%20Just%20click%20the%20green%20Submit%20/%20Create%20button%20on%20this%20page%21%20My%20automated%20bot%20will%20play%20your%20move%2C%20let%20the%20AI%20respond%2C%20and%20update%20my%20profile%20in%20~15%20seconds."><strong>Play 9</strong></a></td></tr>
 </table>
 
 <a href="https://github.com/subornoroychowdhury7-afk/subornoroychowdhury7-afk/issues/new?title=arena%3A%20reset&body=Click%20the%20green%20Submit%20/%20Create%20button%20to%20clear%20the%20Tic-Tac-Toe%20board%20for%20a%20fresh%20match%21"><img src="https://img.shields.io/badge/NEW_GAME-Start_Over-0284C7?style=for-the-badge&labelColor=0F172A" alt="Start a new Tic-Tac-Toe game" height="28" /></a> <a href="https://github.com/subornoroychowdhury7-afk/subornoroychowdhury7-afk/issues/new?title=guestbook%3A%20Hi%20Suborno%21%20Great%20AI%20projects.&body=Replace%20the%20text%20after%20%27guestbook%3A%27%20in%20the%20Title%20box%20above%20with%20your%20own%20note%2C%20then%20click%20the%20green%20Submit%20/%20Create%20button%20to%20post%20it%20to%20my%20profile%21"><img src="https://img.shields.io/badge/GUESTBOOK-Write_a_Message-0369A1?style=for-the-badge&logo=github&logoColor=white&labelColor=0F172A" alt="Write a message in the Visitor Guestbook" height="28" /></a>
@@ -93,9 +93,9 @@ Anyone visiting this page can play a real game of **Tic-Tac-Toe** against my und
 </p>
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/guestbook-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/guestbook-light.svg" />
-    <img src="./assets/guestbook-light.svg" alt="Live visitor guestbook messages" width="760" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/subornoroychowdhury7-afk/subornoroychowdhury7-afk/main/assets/guestbook-dark.svg?v=8e1dc192" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/subornoroychowdhury7-afk/subornoroychowdhury7-afk/main/assets/guestbook-light.svg?v=8e1dc192" />
+    <img src="https://raw.githubusercontent.com/subornoroychowdhury7-afk/subornoroychowdhury7-afk/main/assets/guestbook-light.svg?v=8e1dc192" alt="Live visitor guestbook messages" width="760" />
   </picture>
 </p>
 
